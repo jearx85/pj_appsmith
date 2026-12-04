@@ -28,7 +28,7 @@ INSERT INTO public.personas (
 )
 VALUES (
 	{{tipo_documento.selectedOptionValue || null}},
-  {{ cedula.text && cedula.text !== "Por establecer" ? cedula.text : "por_establecer" }},
+  {{ cedula.text && cedula.text !== "Por establecer" ? cedula.text : "Por establecer" }},
   {{ expediente.text || null}},
   {{ appsmith.store.casoSeleccionado?.id || null }},
   {{ oficio.text  || null}},
