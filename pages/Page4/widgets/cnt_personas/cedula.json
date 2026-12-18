@@ -15,10 +15,23 @@
     },
     {
       "key": "defaultText"
+    },
+    {
+      "key": "validation"
     }
   ],
   "dynamicHeight": "FIXED",
-  "dynamicTriggerPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "validation"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onBlur"
+    }
+  ],
+  "errorMessage": "Esta persona ya está en el caso",
   "iconAlign": "left",
   "inputType": "TEXT",
   "isDisabled": false,
@@ -41,6 +54,7 @@
   "mobileRightColumn": 48,
   "mobileTopRow": 9,
   "needsErrorInfo": false,
+  "onBlur": "{{ Prellenado.alSalirDocumento(); }}",
   "originalBottomRow": 28,
   "originalTopRow": 21,
   "parentColumnSpace": 20.519775390625,
@@ -54,6 +68,7 @@
   "showStepArrows": false,
   "topRow": 18,
   "type": "INPUT_WIDGET_V2",
+  "validation": "{{ !Prellenado.duplicada(cedula.text) }}",
   "version": 2,
   "widgetId": "d4wrg3h23n",
   "widgetName": "cedula"

@@ -3,7 +3,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 25,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page4.nacionalidad\", nacionalidad.selectedOptionValue) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  \nchk_nn.isChecked ? \"Por establecer\" :\n \"\" ))(nacionalidad.options, nacionalidad.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
@@ -17,6 +17,12 @@
     },
     {
       "key": "sourceData"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -35,6 +41,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelText": "Nacionalidad",
+  "labelTextColor": "{{ Prellenado.marca(\"Page4.nacionalidad\", nacionalidad.selectedOptionValue) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 51,

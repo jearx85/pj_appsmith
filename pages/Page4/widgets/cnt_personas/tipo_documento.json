@@ -3,7 +3,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 25,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page4.tipo_documento\", tipo_documento.selectedOptionValue) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  \nchk_nn.isChecked ? \"Por establecer\" :\n \"\" ))(tipo_documento.options, tipo_documento.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
@@ -17,6 +17,12 @@
     },
     {
       "key": "defaultOptionValue"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -42,6 +48,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelText": "* Tipo de documento",
+  "labelTextColor": "{{ Prellenado.marca(\"Page4.tipo_documento\", tipo_documento.selectedOptionValue) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 15,

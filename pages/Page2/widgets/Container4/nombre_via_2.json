@@ -4,7 +4,7 @@
   "autoFocus": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 45,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page2.nombre_via_2\", nombre_via_2.text) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultText": "{{ appsmith.store.modo === \"edicion\"\n   ? (appsmith.store.casoSeleccionado?.nombre_via_2 ?? \"\")\n   : \"\" }}",
   "dynamicBindingPathList": [
     {
@@ -15,6 +15,12 @@
     },
     {
       "key": "defaultText"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -30,6 +36,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelStyle": "",
+  "labelTextColor": "{{ Prellenado.marca(\"Page2.nombre_via_2\", nombre_via_2.text) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 1,

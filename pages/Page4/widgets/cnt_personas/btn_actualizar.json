@@ -16,10 +16,10 @@
   ],
   "dynamicPropertyPathList": [
     {
-      "key": "isDisabled"
+      "key": "onClick"
     },
     {
-      "key": "onClick"
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -30,7 +30,7 @@
   "iconAlign": "left",
   "iconName": "refresh",
   "isDefaultClickDisabled": true,
-  "isDisabled": "{{num_personas.text != 0 && value_clean.text == \"false\" && !!Tbl_personas.selectedRow?.id_persona ? false : true}}",
+  "isDisabled": "{{ (num_personas.text != 0 && value_clean.text == \"false\" && !!Tbl_personas.selectedRow?.id_persona ? false : true) || Prellenado.duplicada(cedula.text) }}",
   "isLoading": false,
   "isVisible": true,
   "key": "5t6ozy73sb",

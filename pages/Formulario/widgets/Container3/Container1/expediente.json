@@ -25,10 +25,10 @@
   ],
   "dynamicTriggerPathList": [
     {
-      "key": "onTextChanged"
+      "key": "onBlur"
     },
     {
-      "key": "onBlur"
+      "key": "onTextChanged"
     }
   ],
   "iconAlign": "left",
@@ -54,7 +54,7 @@
   "mobileTopRow": 0,
   "needsErrorInfo": false,
   "onBlur": "",
-  "onTextChanged": "{{ HandleCaso.actualizarSpoaExpediente() }}",
+  "onTextChanged": "{{ HandleCaso.actualizarSpoaExpediente(); Prellenado.alEscribirIpat(); }}",
   "parentColumnSpace": 17.3974609375,
   "parentId": "xxoex18p83",
   "parentRowSpace": 10,

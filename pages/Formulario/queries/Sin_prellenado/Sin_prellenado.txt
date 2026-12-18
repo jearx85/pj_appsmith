@@ -1,0 +1,68 @@
+-- Sin_prellenado: lo que siniestralidad ya sabe de un IPAT, para prediligenciar el Formulario PJ.
+-- Va en la pagina Formulario de la app PJ, con el datasource de SOLO LECTURA `siniestralidad_lectura`
+-- (modo READ_ONLY, hacia siniestralidad_db), y la lanza Prellenado.alEscribirIpat (js_prellenado.js)
+-- cuando en «Expediente» queda escrito un IPAT completo. Una fila o ninguna.
+--
+-- SOLO LO QUE SIRVE PARA LLENAR: fecha y hora, direccion y ubicacion, agente, y las personas y
+-- los vehiculos como SUGERENCIAS que el usuario de PJ carga una a una. Nada de planilla,
+-- devoluciones, folios ni auditoria.
+--
+-- EN VOCABULARIO NEUTRO: aqui no se traduce al de PJ. Sus listas cambian (las de la app, no las
+-- de la base, que arrastran cargas viejas con otra ortografia) y el que traduce es Prellenado,
+-- contra las opciones vivas de cada desplegable. Lo que no casa se deja vacio.
+--
+-- LO QUE NO SE ENTREGA. Un N.N viaja sin documento (el de siniestralidad es una clave inventada,
+-- no un documento); una placa NN de vehiculo fugado, sin placa y con placa_desconocida.
+--
+-- LA FECHA Y LA HORA van en hora de Medellin con su zona (-05:00), que es lo que espera el
+-- selector de fecha de PJ para guardar lo mismo que si se tecleara a mano.
+SELECT json_build_object(
+  'ipat',         c.numero_ipat,
+  'gravedad',     c.gravedad,
+  'fecha_hora',   CASE WHEN c.fecha_ocurrencia IS NULL THEN NULL
+                       ELSE to_char(c.fecha_ocurrencia, 'YYYY-MM-DD') || 'T'
+                            || coalesce(to_char(c.hora_ocurrencia, 'HH24:MI'), '00:00') || ':00-05:00' END,
+  'tipo_via_1',   c.tipo_via_1,   'numero_via_1', c.numero_via_1::text, 'letra_via_1', c.letra_via_1,
+  'cardinalidad_1', c.cardinalidad_1, 'nombre_via_1', c.nombre_via_1, 'otro_tipo_via_1', c.otro_tipo_via_1,
+  'tipo_via_2',   c.tipo_via_2,   'numero_via_2', c.numero_via_2::text, 'letra_via_2', c.letra_via_2,
+  'cardinalidad_2', c.cardinalidad_2, 'nombre_via_2', c.nombre_via_2,
+  'puerta',       c.puerta,
+  'direccion',    c.direccion_completa,
+  -- La comuna se empareja POR NUMERO: '5-CASTILLA' aqui, '05- Castilla' alla.
+  'comuna',       c.comuna,
+  'comuna_numero', nullif(substring(c.comuna from '^([0-9]+)'), '')::int,
+  'barrio',       c.barrio,
+  'latitud',      c.latitud,
+  'longitud',     c.longitud,
+  'agente',       c.agente_conoce_caso,
+  'personas', coalesce((
+     SELECT json_agg(json_build_object(
+              'documento',        CASE WHEN p.tipo_documento = 'N.N' THEN NULL ELSE p.documento END,
+              'tipo_documento',   p.tipo_documento,
+              'nombre',           p.nombre,
+              'fecha_nacimiento', to_char(p.fecha_nacimiento, 'YYYY-MM-DD'),
+              'nacionalidad',     p.nacionalidad,
+              'edad',             x.edad,
+              'condicion',        x.condicion,
+              'vinculacion',      x.tipo_vinculacion,
+              'placa',            CASE WHEN x.placa_asociada LIKE 'NN%' THEN NULL ELSE x.placa_asociada END)
+            ORDER BY x.orden)
+       FROM public.caso_persona x JOIN public.persona p ON p.documento = x.documento
+      WHERE x.numero_ipat = c.numero_ipat), '[]'::json),
+  'vehiculos', coalesce((
+     SELECT json_agg(json_build_object(
+              'placa',             CASE WHEN v.placa LIKE 'NN%' THEN NULL ELSE v.placa END,
+              'placa_desconocida', v.placa LIKE 'NN%',
+              'clase',             v.clase,
+              -- El documento de quien lo conducia, para el «Persona relacionada» de PJ.
+              'documento_conductor', (SELECT CASE WHEN p2.tipo_documento = 'N.N' THEN NULL ELSE x2.documento END
+                                        FROM public.caso_persona x2 JOIN public.persona p2 ON p2.documento = x2.documento
+                                       WHERE x2.numero_ipat = cv.numero_ipat AND x2.placa_asociada = cv.placa
+                                         AND x2.condicion = 'Conductor'
+                                       ORDER BY x2.orden LIMIT 1))
+            ORDER BY cv.orden)
+       FROM public.caso_vehiculo cv JOIN public.vehiculo v ON v.placa = cv.placa
+      WHERE cv.numero_ipat = c.numero_ipat), '[]'::json)
+) AS datos
+  FROM public.caso c
+ WHERE c.numero_ipat = upper(btrim(CAST({{ this.params.ipat ?? "" }} AS varchar)))

@@ -3,7 +3,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 39,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page4.fecha_nacimiento\", fecha_nacimiento.selectedDate) ? Prellenado.ANILLO : (\"none\") }}",
   "closeOnSelection": true,
   "dateFormat": "YYYY-MM-DD",
   "datePickerType": "DATE_PICKER",
@@ -17,6 +17,12 @@
     },
     {
       "key": "defaultDate"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -35,6 +41,7 @@
   "label": "Fecha de nacimiento",
   "labelAlignment": "left",
   "labelPosition": "Top",
+  "labelTextColor": "{{ Prellenado.marca(\"Page4.fecha_nacimiento\", fecha_nacimiento.selectedDate) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 4,

@@ -3,7 +3,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 25,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page5.persona_relacionada\", persona_relacionada.selectedOptionValue) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultOptionValue": "",
   "dynamicBindingPathList": [
     {
@@ -14,6 +14,12 @@
     },
     {
       "key": "sourceData"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -39,6 +45,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelText": "Número de documento de la persona relacionada al vehículo",
+  "labelTextColor": "{{ Prellenado.marca(\"Page5.persona_relacionada\", persona_relacionada.selectedOptionValue) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 4,

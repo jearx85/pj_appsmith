@@ -3,7 +3,7 @@
   "animateLoading": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 31,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Formulario.fecha_hora_hechos\", fecha_hora_hechos.selectedDate) ? Prellenado.ANILLO : (\"none\") }}",
   "closeOnSelection": true,
   "dateFormat": "YYYY-MM-DD HH:mm",
   "datePickerType": "DATE_PICKER",
@@ -19,10 +19,13 @@
       "key": "defaultDate"
     },
     {
-      "key": "labelTextColor"
+      "key": "maxDate"
     },
     {
-      "key": "maxDate"
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -54,7 +57,7 @@
   "label": "* Fecha y hora de los hechos",
   "labelAlignment": "left",
   "labelPosition": "Top",
-  "labelTextColor": "{{!fecha_hora_hechos.selectedDate ? \"#ef4444\" : \"#1f1f1f\"}}",
+  "labelTextColor": "{{ Prellenado.marca(\"Formulario.fecha_hora_hechos\", fecha_hora_hechos.selectedDate) ? Prellenado.ETIQUETA : (!fecha_hora_hechos.selectedDate ? \"#ef4444\" : \"#1f1f1f\") }}",
   "labelTextSize": "0.875rem",
   "labelTooltip": "",
   "labelWidth": 5,

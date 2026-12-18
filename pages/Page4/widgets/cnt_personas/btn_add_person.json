@@ -16,10 +16,10 @@
   ],
   "dynamicPropertyPathList": [
     {
-      "key": "isDisabled"
+      "key": "onClick"
     },
     {
-      "key": "onClick"
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -30,7 +30,7 @@
   "iconAlign": "left",
   "iconName": "add",
   "isDefaultClickDisabled": true,
-  "isDisabled": "{{!cedula.text || value_clean.text === \"false\"  || !familia.isValid ? true : false}}",
+  "isDisabled": "{{ (!cedula.text || value_clean.text === \"false\"  || !familia.isValid ? true : false) || Prellenado.duplicada(cedula.text) }}",
   "isLoading": false,
   "isVisible": true,
   "key": "6conw7zl7o",

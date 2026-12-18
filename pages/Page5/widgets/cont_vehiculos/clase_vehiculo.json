@@ -3,7 +3,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 33,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page5.clase_vehiculo\", clase_vehiculo.selectedOptionValue) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultOptionValue": "",
   "dynamicBindingPathList": [
     {
@@ -14,6 +14,12 @@
     },
     {
       "key": "sourceData"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -32,6 +38,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelText": "Clase de vehiculo",
+  "labelTextColor": "{{ Prellenado.marca(\"Page5.clase_vehiculo\", clase_vehiculo.selectedOptionValue) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 4,

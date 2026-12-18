@@ -3,7 +3,7 @@
   "animateLoading": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 38,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page2.letra_2\", letra_2.selectedOptionValue) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  appsmith.store.modo === \"edicion\"\n   ? (appsmith.store.casoSeleccionado?.letra_2 ?? \"\")\n   : \"\" ))(letra_2.options, letra_2.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
@@ -14,6 +14,12 @@
     },
     {
       "key": "defaultOptionValue"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -32,6 +38,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelText": "Letra 2",
+  "labelTextColor": "{{ Prellenado.marca(\"Page2.letra_2\", letra_2.selectedOptionValue) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 34,

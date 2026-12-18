@@ -4,7 +4,7 @@
   "autoFocus": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 23,
-  "boxShadow": "none",
+  "boxShadow": "{{ Prellenado.marca(\"Page3.agente_conoce_caso\", agente_conoce_caso.text) ? Prellenado.ANILLO : (\"none\") }}",
   "defaultText": "{{ appsmith.store.modo === \"edicion\"\n   ? (appsmith.store.casoSeleccionado?.agente_conoce_caso ?? \"\")\n   : \"\" }}",
   "dynamicBindingPathList": [
     {
@@ -15,6 +15,12 @@
     },
     {
       "key": "defaultText"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "labelTextColor"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -39,6 +45,7 @@
   "labelAlignment": "left",
   "labelPosition": "Top",
   "labelStyle": "",
+  "labelTextColor": "{{ Prellenado.marca(\"Page3.agente_conoce_caso\", agente_conoce_caso.text) ? Prellenado.ETIQUETA : (undefined) }}",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 0,

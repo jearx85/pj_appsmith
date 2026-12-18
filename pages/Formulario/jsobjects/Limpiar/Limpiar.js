@@ -3,7 +3,7 @@ export default {
 		buscar.setSelectedOption("");
 		valor_buscar.setValue("");
 		codigo_cct.setValue("");
-		spoa.setValue("50016000206");
+		spoa.setValue("050016000206"); // [arreglo] con el 0 inicial, como el valor por defecto del campo
 		expediente.setValue("A00");
 		spoa_expediente.setValue("");
 		fecha_hora_hechos.setValue("");

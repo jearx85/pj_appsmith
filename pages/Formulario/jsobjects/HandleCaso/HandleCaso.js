@@ -48,8 +48,7 @@ export default {
   },
 
 		resetFormWidgets() {
-			resetWidget("latitud", true);
-			resetWidget("longitud", true);
+			// [arreglo] latitud y longitud son de Page2: desde aqui fallaba con «Widget latitud not found».
 			resetWidget("expediente", true);
 			resetWidget("spoa", true);
 			resetWidget("spoa_expediente", true);
@@ -69,12 +68,9 @@ export default {
 	
 		actualizarSpoaExpediente() {
 		spoa_expediente.setValue(spoa.text.trim() + expediente.text.trim()).then(() => {
-			storeValue('caso_pg1', {
-				...appsmith.store.caso_pg1,
-				spoa: spoa.text.trim(),
-				expediente: expediente.text.trim(),
-				spoa_expediente: spoa.text.trim() + expediente.text.trim()
-			});
+			// [arreglo] Ya no se guarda caso_pg1 en cada tecla: cada vez, Appsmith devolvia a su valor por
+			// defecto los campos del paso 1 que lo leen (Remitido, Clase accidente, Choque con...) y se
+			// borraba lo ya elegido. caso_pg1 se arma completo en «Continuar».
 			if (appsmith.store.modo === "nuevo") {
 				return GetKey.run();
 			}
