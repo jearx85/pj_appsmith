@@ -22,9 +22,15 @@ export default {
       await storeValue('guardando', true);
 
       // Validar que tengamos spoa_expediente (identificador de negocio)
-      const spoa_exp = appsmith.store.caso_pg1?.spoa_expediente;
-      if (!spoa_exp || String(spoa_exp).trim() === '') {
+      // Si spoa_expediente llega vacío, se reconstruye desde spoa + expediente
+      const pg1 = appsmith.store.caso_pg1 || {};
+      const spoa_exp = (pg1.spoa_expediente && String(pg1.spoa_expediente).trim())
+        || `${String(pg1.spoa || '').trim()}${String(pg1.expediente || '').trim()}`;
+      if (!spoa_exp) {
         throw new Error("Falta el SPOA Expediente");
+      }
+      if (pg1.spoa_expediente !== spoa_exp) {
+        await storeValue('caso_pg1', { ...pg1, spoa_expediente: spoa_exp });
       }
 
       // Validar enteros pg1
