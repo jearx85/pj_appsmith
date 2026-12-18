@@ -5,6 +5,32 @@
     "name": "Prellenado",
     "pageId": "Page2",
     "pluginId": "js-plugin",
-    "pluginType": "JS"
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "ultimoIpat",
+        "value": "\"\""
+      },
+      {
+        "name": "ANILLO",
+        "value": "\"0px 0px 0px 2px #2F80ED\""
+      },
+      {
+        "name": "ETIQUETA",
+        "value": "\"#1F5FBF\""
+      },
+      {
+        "name": "VIAS",
+        "value": "{\n  CL: [\"CL\", \"CALLE\"],\n  CR: [\"CR\", \"KR\", \"CARRERA\"],\n  DG: [\"DG\", \"DIAGONAL\"],\n  TRANSV: [\"TRANSV\", \"TV\", \"TRANSVERSAL\"],\n  AV: [\"AV\", \"AVENIDA\"],\n  KM: [\"KM\", \"KILOMETRO\"],\n  CIRCULAR: [\"CIRCULAR\", \"CQ\"],\n  OTRO: [\"OTRO\"]\n}"
+      },
+      {
+        "name": "PARTICULAS",
+        "value": "[\"DE\", \"DEL\", \"LA\", \"LAS\", \"LOS\", \"SAN\", \"Y\", \"DA\", \"DI\"]"
+      },
+      {
+        "name": "ESPERA_MS",
+        "value": "400"
+      }
+    ]
   }
 }
